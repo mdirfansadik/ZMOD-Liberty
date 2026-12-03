@@ -43,3 +43,8 @@
 # Lock waiting Medium (1024). Longer wait can cut stutter from thread handoffs.
 # Try 4096 (Long) if still stuttering, 256 (Short) if hotter / slower.
 --kernel_critical_section_spins=1024
+
+# Audio: bigger buffer for G615. Android default 32 (~170 ms) underruns when
+# frames hitch, causing crackle/silence. 64 (~340 ms) trades ~340 ms audio lag
+# for fewer gaps. Restart required (docs/android/ADVANCED.md).
+--audio_maxqframes=64
