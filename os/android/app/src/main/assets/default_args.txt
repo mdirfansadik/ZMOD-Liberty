@@ -1,4 +1,7 @@
-# G615 profile: vivo V2445A, MediaTek MT6878 (Dimensity 7300), Mali-G615 MC2, Android 15
+# G615 ultra-low profile (1.5.4): vivo V2445A, MediaTek MT6878 (Dimensity 7300), Mali-G615 MC2, Android 15
+# FPS was 10-14 on 1.5.3: CPU single-thread bound, so draw/population/shadow cut
+# below the launcher minimums. In the launcher set Draw/Population/FSR/Shadow/
+# Motion blur/AA to Default so these args.txt values stick.
 # Based on ZMOD Liberty 0.5.9.3-mali-alpha-1.5.1 default_args.txt + perf.txt
 # Mali-G615 MC2 has 2 GPU cores, vs Mali-G720 MC7 (7 cores) this build was tested on.
 # First-launch defaults are intentionally low: the launcher can raise them later,
@@ -8,26 +11,26 @@
 
 # Render below the panel and upscale with FSR 1. Balanced = ~635p render.
 --gta4_native_upscaler=fsr1
---gta4_fsr1_quality=balanced
---gta4_native_anti_aliasing=fxaa
+--gta4_fsr1_quality=performance
+--gta4_native_anti_aliasing=off
 --gta4_output_height_cap=540
 --gta4_frame_limit=30
 
 # World detail - the main frame-rate cost. Your crash log showed 2000-3500 draws.
---gta4_draw_distance_scale=0.6
+--gta4_draw_distance_scale=0.4
 --gta4_dynamic_draw_distance=true
---gta4_dynamic_draw_distance_min=0.55
+--gta4_dynamic_draw_distance_min=0.4
 --gta4_shadow_map_base_size=256
---gta4_shadow_distance_scale=0.5
+--gta4_shadow_distance_scale=0.25
 --gta4_reflection_resolution=original
 --gta4_reflection_capture_distance=near
 --gta4_reflection_aa=off
 
 # Population: Very low (20%). Stock is 1.0-1.25, Mali default is 0.4.
---gta4_traffic_density_scale=0.2
---gta4_parked_car_density_scale=0.2
---gta4_ped_density_scale=0.2
---gta4_scenario_ped_density_scale=0.2
+--gta4_traffic_density_scale=0.1
+--gta4_parked_car_density_scale=0.1
+--gta4_ped_density_scale=0.1
+--gta4_scenario_ped_density_scale=0.1
 
 --gta4_profile_native_detailed_cpu=false
 --gta4_profile_native_detailed_gpu=false
@@ -48,3 +51,6 @@
 # frames hitch, causing crackle/silence. 64 (~340 ms) trades ~340 ms audio lag
 # for fewer gaps. Restart required (docs/android/ADVANCED.md).
 --audio_maxqframes=64
+# Keep the busiest threads on the big CPU cores (A78 @ 2.5 GHz). Made threads
+# faster on Retroid Pocket 5; may help this single-thread-bound game.
+--android_pin_hot_threads=true
