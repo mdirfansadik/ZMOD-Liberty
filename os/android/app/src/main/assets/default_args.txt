@@ -1,17 +1,37 @@
+# G615 profile: vivo V2445A, MediaTek MT6878 (Dimensity 7300), Mali-G615 MC2, Android 15
+# Based on ZMOD Liberty 0.5.9.3-mali-alpha-1.5.1 default_args.txt + perf.txt
+# Mali-G615 MC2 has 2 GPU cores, vs Mali-G720 MC7 (7 cores) this build was tested on.
+# First-launch defaults are intentionally low: the launcher can raise them later,
+# and a line here overrides the saved Display choice on every launch, so only
+# put a value here when you want it to stick for G615.
 --log_level=warn
-# Display settings (resolution, upscaler, VSync, frame limit, anti-aliasing,
-# draw distance, shadows, reflections, motion blur) belong to the in-game
-# Display menu: a line here would override its saved choice on every launch.
+
+# Render below the panel and upscale with FSR 1. Balanced = ~635p render.
+--gta4_native_upscaler=fsr1
+--gta4_fsr1_quality=balanced
+--gta4_native_anti_aliasing=fxaa
+--gta4_output_height_cap=540
+--gta4_frame_limit=30
+
+# World detail - the main frame-rate cost. Your crash log showed 2000-3500 draws.
+--gta4_draw_distance_scale=0.6
 --gta4_dynamic_draw_distance=true
---gta4_dynamic_draw_distance_min=0.80
---gta4_shadow_distance_scale=1.0
+--gta4_dynamic_draw_distance_min=0.55
+--gta4_shadow_map_base_size=256
+--gta4_shadow_distance_scale=0.5
+--gta4_reflection_resolution=original
 --gta4_reflection_capture_distance=near
---gta4_traffic_density_scale=0.4
---gta4_parked_car_density_scale=0.4
---gta4_ped_density_scale=0.4
---gta4_scenario_ped_density_scale=0.4
+--gta4_reflection_aa=off
+
+# Population: Very low (20%). Stock is 1.0-1.25, Mali default is 0.4.
+--gta4_traffic_density_scale=0.2
+--gta4_parked_car_density_scale=0.2
+--gta4_ped_density_scale=0.2
+--gta4_scenario_ped_density_scale=0.2
+
 --gta4_profile_native_detailed_cpu=false
 --gta4_profile_native_detailed_gpu=false
+--gta4_motion_blur=false
 --gta4_native_max_queued_frames=3
 # The 30 FPS guard (environment reflection rate only now) is off by default.
 # Mali Edition preset: refresh the environment reflection every other frame
@@ -20,3 +40,6 @@
 # Mali Edition preset: lower the draw distance a little before the phone
 # overheats, for steadier clocks instead of throttling (launcher: Heat guard).
 --android_thermal_guard=true
+# Lock waiting Medium (1024). Longer wait can cut stutter from thread handoffs.
+# Try 4096 (Long) if still stuttering, 256 (Short) if hotter / slower.
+--kernel_critical_section_spins=1024
